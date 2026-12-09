@@ -2,6 +2,7 @@ import os
 import json
 import csv
 import time
+import traceback
 from datetime import datetime, timezone, timedelta
 
 import numpy as np
@@ -123,7 +124,9 @@ def resolve_pending(state, df, now):
         if now < due:
             remaining.append(p)
             continue
-        price = df["Close"].asof(pd.Timestamp(due, unit="s", tz="UTC"))
+        due_ts = pd.Timestamp(datetime.fromtimestamp(due, timezone.utc))  # ★変更
+        past = df.loc[df.index <= due_ts, "Close"]  # ★追加
+        price = past.iloc[-1] if len(past) else np.nan  # ★変更
         if pd.isna(price):
             remaining.append(p)
             continue
@@ -205,6 +208,7 @@ def main():
     except Exception as e:
         state["errors"] += 1
         print(f"エラー({state['errors']}回目): {e}", flush=True)
+        traceback.print_exc()  # ★追加
         if state["errors"] == 3:
             send_embed("⚠️ 3回連続でエラー", COLOR_WARN, description=str(e)[:500])
     if json.dumps(state, sort_keys=True) != before:
