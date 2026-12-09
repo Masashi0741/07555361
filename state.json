@@ -1,6 +1,12 @@
 {
- "last_notify": 1796823946.6538355,
- "pending": [],
+ "last_notify": 1796850344.1828365,
+ "pending": [
+  {
+   "ts": 1796850344.1828365,
+   "price": 1.0890873670578003,
+   "dir": "DOWN"
+  }
+ ],
  "results": [],
  "report_date": "2026-12-10",
  "errors": 0
