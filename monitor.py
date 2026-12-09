@@ -16,8 +16,8 @@ from sklearn.preprocessing import StandardScaler
 # ===== ★設定 =====
 SYMBOL = "EURUSD=X"
 PAIR_LABEL = "EUR/USD"
-COOLDOWN_MIN = 0              # ★テスト用（確認後に30へ戻す）
-THRESHOLD = 0.0               # ★テスト用（確認後に0.55へ戻す）
+COOLDOWN_MIN = 30              # ★テスト用（確認後に30へ戻す）
+THRESHOLD = 0.6               # ★テスト用（確認後に0.55へ戻す）
 HORIZON_BARS = 12             # 5分足×12本 = 1時間後を予想
 STALE_MIN = 30                # 最新足がこれより古ければ休場とみなす(分)
 # =================
