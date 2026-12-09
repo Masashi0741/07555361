@@ -16,8 +16,8 @@ from sklearn.preprocessing import StandardScaler
 # ===== ★設定 =====
 SYMBOL = "EURUSD=X"
 PAIR_LABEL = "EUR/USD"
-COOLDOWN_MIN = 30             # クールタイム(30分)
-THRESHOLD = 0.55              # 通知する確率(55%以上)
+COOLDOWN_MIN = 0              # ★テスト用（確認後に30へ戻す）
+THRESHOLD = 0.0               # ★テスト用（確認後に0.55へ戻す）
 HORIZON_BARS = 12             # 5分足×12本 = 1時間後を予想
 STALE_MIN = 30                # 最新足がこれより古ければ休場とみなす(分)
 # =================
@@ -37,6 +37,7 @@ COLOR_WARN = 0xF39C12
 def send_embed(title, color, fields=None, description=None, footer=None):
     print(title, flush=True)
     if not WEBHOOK:
+        print("★ WEBHOOK未設定: Secretの名前と値を確認してください", flush=True)  # ★追加
         return
     embed = {
         "title": title,
@@ -50,7 +51,8 @@ def send_embed(title, color, fields=None, description=None, footer=None):
     if footer:
         embed["footer"] = {"text": footer}
     try:
-        requests.post(WEBHOOK, json={"embeds": [embed]}, timeout=10)
+        r = requests.post(WEBHOOK, json={"embeds": [embed]}, timeout=10)  # ★変更
+        print(f"★ Discord送信結果: {r.status_code} {r.text[:200]}", flush=True)  # ★追加
     except Exception as e:
         print(f"Discord送信エラー: {e}", flush=True)
 
