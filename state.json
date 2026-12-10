@@ -1,6 +1,17 @@
 {
- "last_notify": 1796909450.3184054,
- "pending": [],
+ "last_notify": 1796922073.0530019,
+ "pending": [
+  {
+   "ts": 1796922073.0530019,
+   "price": 1.0807305574417114,
+   "dir": "DOWN",
+   "preds": {
+    "5分足": "DOWN",
+    "1分足": "DOWN",
+    "エリオット": "UP"
+   }
+  }
+ ],
  "results": [],
  "report_date": "2026-12-11",
  "errors": 0
