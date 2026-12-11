@@ -17,7 +17,7 @@ from sklearn.preprocessing import StandardScaler
 SYMBOL = "EURUSD=X"
 PAIR_LABEL = "EUR/USD"
 COOLDOWN_MIN = 30
-THRESHOLD = 0.60              # ★変更: 各手法の確率がこれ以上なら「有効」
+THRESHOLD = 0.55              # ★変更: 各手法の確率がこれ以上なら「有効」
 MIN_AGREE = 2                 # ★追加: 同じ方向で有効な手法がこの数以上なら通知
 HORIZON_MIN = 60              # ★追加: 何分後を予想するか
 HORIZON_BARS = 12             # 5分足×12本 = 1時間後
