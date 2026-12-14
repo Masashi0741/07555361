@@ -1,6 +1,16 @@
 {
- "last_notify": 1797026739.6620083,
- "pending": [],
+ "last_notify": 1797220540.2068455,
+ "pending": [
+  {
+   "ts": 1797220540.2068455,
+   "price": 1.0787487030029297,
+   "dir": "DOWN",
+   "preds": {
+    "5分足": "DOWN",
+    "1分足": "DOWN"
+   }
+  }
+ ],
  "results": [],
  "report_date": "2026-12-14",
  "errors": 0
